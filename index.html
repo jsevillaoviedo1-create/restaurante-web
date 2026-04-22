@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurante El Rincón</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🍽️ El Rincón</div>
+    <ul class="nav-links">
+      <li><a href="#inicio" class="nav-btn active" data-section="inicio">Inicio</a></li>
+      <li><a href="#menu" class="nav-btn" data-section="menu">Menú</a></li>
+      <li><a href="#reservas" class="nav-btn" data-section="reservas">Reservas</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+  </nav>
+
+  <!-- SECCIÓN INICIO -->
+  <section id="inicio" class="section active">
+    <div class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Bienvenido a <span>El Rincón</span></h1>
+        <p>Cocina tradicional con alma moderna en el corazón de Gijón</p>
+        <a href="#reservas" class="btn-primary" onclick="showSection('reservas')">Reserva tu mesa</a>
+      </div>
+    </div>
+    <div class="about">
+      <div class="about-text">
+        <h2>Nuestra historia</h2>
+        <p>Desde 1998, El Rincón ha sido el lugar de encuentro para quienes buscan una experiencia gastronómica auténtica. Nuestro chef, con más de 20 años de trayectoria, combina los sabores de la cocina asturiana con técnicas contemporáneas.</p>
+        <p>Usamos productos locales de temporada, apoyando a los productores de la región y garantizando la frescura en cada plato.</p>
+      </div>
+      <div class="about-features">
+        <div class="feature"><i class="fas fa-leaf"></i><h3>Producto local</h3><p>Ingredientes frescos de Asturias cada día.</p></div>
+        <div class="feature"><i class="fas fa-fire"></i><h3>Cocina viva</h3><p>Elaboración artesanal en cocina abierta.</p></div>
+        <div class="feature"><i class="fas fa-wine-glass-alt"></i><h3>Vinos selectos</h3><p>Carta de vinos nacionales e internacionales.</p></div>
+      </div>
+    <!-- </div> -->
+  </section>
+
+  <!-- SECCIÓN MENÚ -->
+  <section id="menu" class="section">
+    <div class="section-header">
+      <h2>Nuestro Menú</h2>
+      <p>Una selección cuidada para todos los gustos</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-cat="entrantes">Entrantes</button>
+      <button class="menu-tab" data-cat="principales">Principales</button>
+      <button class="menu-tab" data-cat="postres">Postres</button>
+      <button class="menu-tab" data-cat="bebidas">Bebidas</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <!-- SECCIÓN RESERVAS -->
+  <section id="reservas" class="section">
+    <div class="section-header">
+      <h2>Haz tu Reserva</h2>
+      <p>Rellena el formulario y recibirás confirmación por correo</p>
+    </div>
+    <div class="reservation-container">
+      <form id="reservation-form" class="reservation-form">
+        <div class="form-group">
+          <label for="nombre"><i class="fas fa-user"></i> Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="fas fa-envelope"></i> Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fecha"><i class="fas fa-calendar"></i> Fecha</label>
+            <input type="date" id="fecha" name="fecha" required />
+          </div>
+          <div class="form-group">
+            <label for="hora"><i class="fas fa-clock"></i> Hora</label>
+            <select id="hora" name="hora" required>
+              <option value="">Selecciona hora</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+              <option value="14:00">14:00</option>
+              <option value="14:30">14:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+              <option value="21:00">21:00</option>
+              <option value="21:30">21:30</option>
+              <option value="22:00">22:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="personas"><i class="fas fa-users"></i> Número de personas</label>
+          <input type="number" id="personas" name="personas" min="1" max="20" placeholder="2" required />
+        </div>
+        <div class="form-group">
+          <label for="notas"><i class="fas fa-comment"></i> Notas especiales (opcional)</label>
+          <textarea id="notas" name="notas" placeholder="Alergias, ocasión especial..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-submit" id="submit-btn">
+          <span id="btn-text">Confirmar Reserva</span>
+          <span id="btn-loading" style="display:none"><i class="fas fa-spinner fa-spin"></i> Enviando...</span>
+        </button>
+      </form>
+      <div id="success-msg" class="success-msg" style="display:none">
+        <i class="fas fa-check-circle"></i>
+        <h3>¡Reserva confirmada!</h3>
+        <p>Te hemos enviado un correo de confirmación. Nos vemos pronto 🍽️</p>
+        <button class="btn-primary" onclick="resetForm()">Hacer otra reserva</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>📍 Calle Mayor 12, Gijón &nbsp;|&nbsp; 📞 985 000 000 &nbsp;|&nbsp; ✉️ info@elrincon.es</p>
+    <p style="margin-top:8px; opacity:0.6; font-size:0.85rem">© 2026 El Rincón · Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
